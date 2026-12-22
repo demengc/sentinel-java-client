@@ -57,6 +57,8 @@ public final class LicenseResponseParser {
     Instant expiration = parseInstantOrNull(obj, "expiration");
     int maxServers = obj.get("maxServers").getAsInt();
     int maxIps = obj.get("maxIps").getAsInt();
+    Integer inactiveServersThreshold = getIntegerOrNull(obj, "inactiveServersThreshold");
+    Integer inactiveIpAddressesThreshold = getIntegerOrNull(obj, "inactiveIpAddressesThreshold");
     String note = getStringOrNull(obj, "note");
 
     Map<String, String> connections = new LinkedHashMap<>();
@@ -102,6 +104,8 @@ public final class LicenseResponseParser {
         expiration,
         maxServers,
         maxIps,
+        inactiveServersThreshold,
+        inactiveIpAddressesThreshold,
         note,
         connections,
         subUsers,
@@ -116,6 +120,12 @@ public final class LicenseResponseParser {
     JsonElement el = obj.get(key);
     if (el == null || el.isJsonNull()) return null;
     return el.getAsString();
+  }
+
+  private static @Nullable Integer getIntegerOrNull(JsonObject obj, String key) {
+    JsonElement el = obj.get(key);
+    if (el == null || el.isJsonNull()) return null;
+    return el.getAsInt();
   }
 
   private static @Nullable Instant parseInstantOrNull(JsonObject obj, String key) {

@@ -6,6 +6,14 @@ import java.util.Map;
 import java.util.Set;
 import org.jspecify.annotations.Nullable;
 
+/**
+ * A license.
+ *
+ * @param inactiveServersThreshold days before an inactive server is removed ({@code -1} if cleanup
+ *     is disabled), or {@code null} if the license follows the global setting
+ * @param inactiveIpAddressesThreshold days before an inactive IP address is removed ({@code -1} if
+ *     cleanup is disabled), or {@code null} if the license follows the global setting
+ */
 public record License(
     String id,
     String key,
@@ -16,6 +24,8 @@ public record License(
     @Nullable Instant expiration,
     int maxServers,
     int maxIps,
+    @Nullable Integer inactiveServersThreshold,
+    @Nullable Integer inactiveIpAddressesThreshold,
     @Nullable String note,
     Map<String, String> connections,
     List<SubUser> subUsers,

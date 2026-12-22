@@ -29,6 +29,8 @@ class LicenseResponseParserTest {
           "expiration": "2026-12-31T23:59:59Z",
           "maxServers": 3,
           "maxIps": 5,
+          "inactiveServersThreshold": 30,
+          "inactiveIpAddressesThreshold": -1,
           "note": "Test note",
           "connections": {"Discord": "user123"},
           "subUsers": [{"platform": "Discord", "value": "user456"}],
@@ -49,6 +51,8 @@ class LicenseResponseParserTest {
     assertEquals("API_KEY", license.issuer().type());
     assertEquals(3, license.maxServers());
     assertEquals(5, license.maxIps());
+    assertEquals(30, license.inactiveServersThreshold());
+    assertEquals(-1, license.inactiveIpAddressesThreshold());
     assertEquals("Test note", license.note());
     assertEquals(1, license.connections().size());
     assertEquals("user123", license.connections().get("Discord"));
@@ -90,6 +94,8 @@ class LicenseResponseParserTest {
     assertNull(license.expiration());
     assertNull(license.note());
     assertEquals(-1, license.maxServers());
+    assertNull(license.inactiveServersThreshold());
+    assertNull(license.inactiveIpAddressesThreshold());
     assertTrue(license.connections().isEmpty());
     assertTrue(license.subUsers().isEmpty());
     assertTrue(license.servers().isEmpty());

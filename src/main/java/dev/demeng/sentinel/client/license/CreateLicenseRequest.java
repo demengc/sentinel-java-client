@@ -13,6 +13,8 @@ public final class CreateLicenseRequest {
   private final @Nullable Instant expiration;
   private final @Nullable Integer maxServers;
   private final @Nullable Integer maxIps;
+  private final @Nullable Integer inactiveServersThreshold;
+  private final @Nullable Integer inactiveIpAddressesThreshold;
   private final @Nullable String note;
   private final @Nullable Map<String, String> connections;
   private final @Nullable Set<String> additionalEntitlements;
@@ -24,6 +26,8 @@ public final class CreateLicenseRequest {
     this.expiration = builder.expiration;
     this.maxServers = builder.maxServers;
     this.maxIps = builder.maxIps;
+    this.inactiveServersThreshold = builder.inactiveServersThreshold;
+    this.inactiveIpAddressesThreshold = builder.inactiveIpAddressesThreshold;
     this.note = builder.note;
     this.connections = builder.connections;
     this.additionalEntitlements = builder.additionalEntitlements;
@@ -57,6 +61,14 @@ public final class CreateLicenseRequest {
     return maxIps;
   }
 
+  public @Nullable Integer getInactiveServersThreshold() {
+    return inactiveServersThreshold;
+  }
+
+  public @Nullable Integer getInactiveIpAddressesThreshold() {
+    return inactiveIpAddressesThreshold;
+  }
+
   public @Nullable String getNote() {
     return note;
   }
@@ -77,6 +89,8 @@ public final class CreateLicenseRequest {
     private @Nullable Instant expiration;
     private @Nullable Integer maxServers;
     private @Nullable Integer maxIps;
+    private @Nullable Integer inactiveServersThreshold;
+    private @Nullable Integer inactiveIpAddressesThreshold;
     private @Nullable String note;
     private @Nullable Map<String, String> connections;
     private @Nullable Set<String> additionalEntitlements;
@@ -110,6 +124,30 @@ public final class CreateLicenseRequest {
 
     public Builder maxIps(int maxIps) {
       this.maxIps = maxIps;
+      return this;
+    }
+
+    /**
+     * Overrides the global inactive server cleanup period for this license.
+     *
+     * @param inactiveServersThreshold days before an inactive server is removed, or {@code -1} to
+     *     disable cleanup
+     * @return this builder
+     */
+    public Builder inactiveServersThreshold(int inactiveServersThreshold) {
+      this.inactiveServersThreshold = inactiveServersThreshold;
+      return this;
+    }
+
+    /**
+     * Overrides the global inactive IP address cleanup period for this license.
+     *
+     * @param inactiveIpAddressesThreshold days before an inactive IP address is removed, or {@code
+     *     -1} to disable cleanup
+     * @return this builder
+     */
+    public Builder inactiveIpAddressesThreshold(int inactiveIpAddressesThreshold) {
+      this.inactiveIpAddressesThreshold = inactiveIpAddressesThreshold;
       return this;
     }
 

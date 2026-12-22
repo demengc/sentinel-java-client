@@ -263,6 +263,10 @@ public final class LicenseService {
     if (request.getExpiration() != null) body.put("expiration", request.getExpiration().toString());
     if (request.getMaxServers() != null) body.put("maxServers", request.getMaxServers());
     if (request.getMaxIps() != null) body.put("maxIps", request.getMaxIps());
+    if (request.getInactiveServersThreshold() != null)
+      body.put("inactiveServersThreshold", request.getInactiveServersThreshold());
+    if (request.getInactiveIpAddressesThreshold() != null)
+      body.put("inactiveIpAddressesThreshold", request.getInactiveIpAddressesThreshold());
     if (request.getNote() != null) body.put("note", request.getNote());
     if (request.getConnections() != null) body.put("connections", request.getConnections());
     if (request.getAdditionalEntitlements() != null)
@@ -282,6 +286,10 @@ public final class LicenseService {
         }
         case "maxServers" -> body.put("maxServers", request.getMaxServers());
         case "maxIps" -> body.put("maxIps", request.getMaxIps());
+        case "inactiveServersThreshold" ->
+            body.put("inactiveServersThreshold", request.getInactiveServersThreshold());
+        case "inactiveIpAddressesThreshold" ->
+            body.put("inactiveIpAddressesThreshold", request.getInactiveIpAddressesThreshold());
         case "note" -> body.put("note", request.getNote());
         case "blacklistReason" -> body.put("blacklistReason", request.getBlacklistReason());
         case "connections" -> body.put("connections", request.getConnections());

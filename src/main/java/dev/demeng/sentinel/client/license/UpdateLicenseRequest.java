@@ -9,12 +9,17 @@ import org.jspecify.annotations.Nullable;
 
 public final class UpdateLicenseRequest {
 
+  /** Value the API interprets as "remove the override". */
+  private static final int USE_GLOBAL_THRESHOLD = 0;
+
   private final Set<String> setFields;
   private final @Nullable String product;
   private final @Nullable String tier;
   private final @Nullable Instant expiration;
   private final @Nullable Integer maxServers;
   private final @Nullable Integer maxIps;
+  private final @Nullable Integer inactiveServersThreshold;
+  private final @Nullable Integer inactiveIpAddressesThreshold;
   private final @Nullable String note;
   private final @Nullable String blacklistReason;
   private final @Nullable Map<String, String> connections;
@@ -30,6 +35,8 @@ public final class UpdateLicenseRequest {
     this.expiration = builder.expiration;
     this.maxServers = builder.maxServers;
     this.maxIps = builder.maxIps;
+    this.inactiveServersThreshold = builder.inactiveServersThreshold;
+    this.inactiveIpAddressesThreshold = builder.inactiveIpAddressesThreshold;
     this.note = builder.note;
     this.blacklistReason = builder.blacklistReason;
     this.connections = builder.connections;
@@ -71,6 +78,14 @@ public final class UpdateLicenseRequest {
     return maxIps;
   }
 
+  public @Nullable Integer getInactiveServersThreshold() {
+    return inactiveServersThreshold;
+  }
+
+  public @Nullable Integer getInactiveIpAddressesThreshold() {
+    return inactiveIpAddressesThreshold;
+  }
+
   public @Nullable String getNote() {
     return note;
   }
@@ -107,6 +122,8 @@ public final class UpdateLicenseRequest {
     private @Nullable Instant expiration;
     private @Nullable Integer maxServers;
     private @Nullable Integer maxIps;
+    private @Nullable Integer inactiveServersThreshold;
+    private @Nullable Integer inactiveIpAddressesThreshold;
     private @Nullable String note;
     private @Nullable String blacklistReason;
     private @Nullable Map<String, String> connections;
@@ -151,6 +168,50 @@ public final class UpdateLicenseRequest {
       this.maxIps = maxIps;
       setFields.add("maxIps");
       return this;
+    }
+
+    /**
+     * Overrides the global inactive server cleanup period for this license.
+     *
+     * @param inactiveServersThreshold days before an inactive server is removed, or {@code -1} to
+     *     disable cleanup
+     * @return this builder
+     */
+    public Builder inactiveServersThreshold(int inactiveServersThreshold) {
+      this.inactiveServersThreshold = inactiveServersThreshold;
+      setFields.add("inactiveServersThreshold");
+      return this;
+    }
+
+    /**
+     * Removes the override so the license follows the global inactive server cleanup period.
+     *
+     * @return this builder
+     */
+    public Builder clearInactiveServersThreshold() {
+      return inactiveServersThreshold(USE_GLOBAL_THRESHOLD);
+    }
+
+    /**
+     * Overrides the global inactive IP address cleanup period for this license.
+     *
+     * @param inactiveIpAddressesThreshold days before an inactive IP address is removed, or {@code
+     *     -1} to disable cleanup
+     * @return this builder
+     */
+    public Builder inactiveIpAddressesThreshold(int inactiveIpAddressesThreshold) {
+      this.inactiveIpAddressesThreshold = inactiveIpAddressesThreshold;
+      setFields.add("inactiveIpAddressesThreshold");
+      return this;
+    }
+
+    /**
+     * Removes the override so the license follows the global inactive IP address cleanup period.
+     *
+     * @return this builder
+     */
+    public Builder clearInactiveIpAddressesThreshold() {
+      return inactiveIpAddressesThreshold(USE_GLOBAL_THRESHOLD);
     }
 
     public Builder note(String note) {

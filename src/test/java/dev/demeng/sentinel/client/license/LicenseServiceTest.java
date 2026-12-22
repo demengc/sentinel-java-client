@@ -135,6 +135,42 @@ class LicenseServiceTest {
   }
 
   @Test
+  void createSendsInactiveThresholds() throws SentinelException {
+    ArgumentCaptor<String> body = ArgumentCaptor.forClass(String.class);
+    when(mockHttp.request(eq("POST"), eq("/api/v2/licenses"), body.capture()))
+        .thenReturn(new SentinelHttpResponse(200, LICENSE_RESPONSE, Map.of()));
+
+    service.create(
+        CreateLicenseRequest.builder()
+            .product("Prod")
+            .inactiveServersThreshold(30)
+            .inactiveIpAddressesThreshold(-1)
+            .build());
+
+    JsonObject sent = JsonParser.parseString(body.getValue()).getAsJsonObject();
+    assertEquals(30, sent.get("inactiveServersThreshold").getAsInt());
+    assertEquals(-1, sent.get("inactiveIpAddressesThreshold").getAsInt());
+  }
+
+  @Test
+  void updateSendsZeroToClearInactiveThreshold() throws SentinelException {
+    ArgumentCaptor<String> body = ArgumentCaptor.forClass(String.class);
+    when(mockHttp.request(eq("PATCH"), eq("/api/v2/licenses/KEY-123"), body.capture()))
+        .thenReturn(new SentinelHttpResponse(200, LICENSE_RESPONSE, Map.of()));
+
+    service.update(
+        "KEY-123",
+        UpdateLicenseRequest.builder()
+            .inactiveServersThreshold(14)
+            .clearInactiveIpAddressesThreshold()
+            .build());
+
+    JsonObject sent = JsonParser.parseString(body.getValue()).getAsJsonObject();
+    assertEquals(14, sent.get("inactiveServersThreshold").getAsInt());
+    assertEquals(0, sent.get("inactiveIpAddressesThreshold").getAsInt());
+  }
+
+  @Test
   void regenerateKeyWithNewKey() throws SentinelException {
     when(mockHttp.request(
             eq("POST"), eq("/api/v2/licenses/KEY-123/regenerate-key"), isNull(), anyMap()))
